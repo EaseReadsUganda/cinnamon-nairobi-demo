@@ -1,0 +1,6 @@
+{
+  "name": "Cinnamon – The Flavor of India, Nairobi",
+  "description": "Cinnamon – The Flavor of India, Nairobi, Kenya. Indian restaurant across Capital Centre, Junction Mall, Yaya Centre, SGR Nairobi, and SGR Mombasa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

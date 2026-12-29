@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-navy-950: #060B1A;
+  --color-navy-900: #081024;
+  --color-navy-850: #0B152E;
+  --color-navy-800: #101D3D;
+  --color-navy-700: #182952;
+
+  --color-gold-200: #F4E2B3;
+  --color-gold-300: #E7CA87;
+  --color-gold-400: #D5B16A;
+  --color-gold-500: #BD9449;
+  --color-gold-600: #9C7531;
+}
+
+@layer base {
+  html {
+    background-color: #070E20;
+    color: #F5F1E8;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #070E20;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Luxury Metallic Gold CTA */
+.btn-gold {
+  background: linear-gradient(135deg, #CFA65A 0%, #EFE0AC 48%, #C69A4B 100%);
+  color: #0A1022;
+  box-shadow: 0 0 28px rgba(213, 177, 106, 0.28), inset 0 1px 0 rgba(255, 250, 232, 0.65);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-gold:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 36px rgba(226, 194, 126, 0.42), inset 0 1px 0 rgba(255, 252, 240, 0.85);
+  filter: brightness(1.04);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+/* Frosted Dark Capsule CTA */
+.btn-obsidian {
+  background: rgba(11, 19, 38, 0.68);
+  border: 1px solid rgba(218, 189, 130, 0.28);
+  color: #F5F1E8;
+  backdrop-filter: blur(10px);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-obsidian:hover {
+  transform: translateY(-1px);
+  background: rgba(17, 29, 58, 0.85);
+  border-color: rgba(231, 202, 135, 0.58);
+}
+
+/* Starfield & Architectural Arc Canvas Backdrop */
+.cinnamon-starfield {
+  background-color: #081024;
+  background-image:
+    radial-gradient(1px 1px at 8% 16%, rgba(244, 226, 179, 0.42), transparent),
+    radial-gradient(1.2px 1.2px at 22% 42%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1px 1px at 37% 12%, rgba(244, 226, 179, 0.3), transparent),
+    radial-gradient(1.5px 1.5px at 54% 28%, rgba(255, 255, 255, 0.25), transparent),
+    radial-gradient(1px 1px at 68% 18%, rgba(244, 226, 179, 0.4), transparent),
+    radial-gradient(1.2px 1.2px at 84% 35%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 92% 14%, rgba(244, 226, 179, 0.35), transparent),
+    radial-gradient(1px 1px at 14% 72%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1.2px 1.2px at 31% 86%, rgba(244, 226, 179, 0.35), transparent),
+    radial-gradient(1px 1px at 49% 64%, rgba(255, 255, 255, 0.22), transparent),
+    radial-gradient(1.4px 1.4px at 73% 78%, rgba(244, 226, 179, 0.36), transparent),
+    radial-gradient(1px 1px at 89% 68%, rgba(255, 255, 255, 0.32), transparent),
+    radial-gradient(1px 1px at 6% 92%, rgba(244, 226, 179, 0.28), transparent),
+    radial-gradient(1px 1px at 61% 91%, rgba(255, 255, 255, 0.28), transparent);
+  background-size: 680px 520px;
+}
+
+/* Marquee Animation */
+@keyframes cinnamon-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-cinnamon-marquee {
+  display: flex;
+  width: max-content;
+  animation: cinnamon-marquee 38s linear infinite;
+}
+
+.animate-cinnamon-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle Scroll Line Pulse */
+@keyframes scroll-hairline {
+  0% {
+    transform: scaleY(0.35);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.35;
+  }
+}
+
+.animate-scroll-hairline {
+  transform-origin: top center;
+  animation: scroll-hairline 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cinnamon-marquee,
+  .animate-scroll-hairline {
+    animation: none;
+  }
+}
